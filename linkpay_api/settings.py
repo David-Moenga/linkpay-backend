@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "wallets",
     "transactions",
     "requests_app",
+    "stellar",
 ]
 
 MIDDLEWARE = [
@@ -171,6 +172,11 @@ SIMPLE_JWT = {
     "BLACKLIST_AFTER_ROTATION": True,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+# Stellar blockchain integration (SRS FR-16 / SAD §8)
+STELLAR_HORIZON_URL = os.environ.get("STELLAR_HORIZON_URL", "https://horizon-testnet.stellar.org")
+STELLAR_FRIENDBOT_URL = os.environ.get("STELLAR_FRIENDBOT_URL", "https://friendbot.stellar.org")
+STELLAR_EXPLORER_BASE = os.environ.get("STELLAR_EXPLORER_BASE", "https://stellar.expert/explorer/testnet")
 
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = _env_list(os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"))

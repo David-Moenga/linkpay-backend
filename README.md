@@ -70,3 +70,22 @@ The backend ships with a `Dockerfile`, so Railway builds and runs it automatical
 - If login fails with 401, make sure the user exists: run `python manage.py createsuperuser` or register first.
 - If CORS errors appear in the browser, ensure `CORS_ALLOWED_ORIGINS` includes your frontend URL.
 - The frontend must point to this backend via `NEXT_PUBLIC_API_BASE_URL`.
+
+## Stellar Testnet integration
+
+A `stellar` app implements SRS FR-16 / SAD §8 on **Stellar Testnet**:
+
+- real on-chain payments signed server-side (private keys encrypted at rest, never exposed to the frontend),
+- transaction hash + explorer evidence, verified against Horizon,
+- public read-only API under `/api/v1/stellar/`,
+- seed a demonstration with **at least 3 successful testnet transactions** across team test accounts:
+
+```bash
+python manage.py seed_stellar_demo
+```
+
+Evidence is written to `docs/STELLAR_TESTNET_EVIDENCE.md`. See `stellar/README.md`.
+
+Frontend pages: `/stellar` (demo + transaction list) and `/participants/{id}` (participant profile).
+
+Optional env: `STELLAR_HORIZON_URL`, `STELLAR_FRIENDBOT_URL`, `STELLAR_EXPLORER_BASE`.

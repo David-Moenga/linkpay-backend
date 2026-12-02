@@ -11,4 +11,5 @@ urlpatterns = [
     path("api/wallet/", include("wallets.urls")),
     path("api/", include("transactions.urls")),
     path("api/", include("requests_app.urls")),
+    path("api/v1/stellar/", include("stellar.urls")),
 ]
